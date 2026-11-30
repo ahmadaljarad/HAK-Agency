@@ -86,3 +86,7 @@ if(!document.getElementById("minimal-scope-style")){const s=document.createEleme
 #serviceEditorial + .scope-heading{text-align:center}
 `;document.head.append(s)}}
 document.addEventListener("DOMContentLoaded",minimalScope);document.getElementById("lang").addEventListener("change",()=>queueMicrotask(minimalScope));
+
+/* Remove service-specific FAQ while preserving project CTA */
+function removeServiceFAQ(){const el=document.getElementById("serviceEditorial");if(el)el.hidden=true;}
+document.addEventListener("DOMContentLoaded",removeServiceFAQ);document.getElementById("lang").addEventListener("change",()=>queueMicrotask(removeServiceFAQ));
