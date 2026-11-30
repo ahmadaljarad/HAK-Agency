@@ -61,3 +61,28 @@ function polishFlow(){const root=document.getElementById("detail"),steps=documen
 document.addEventListener("DOMContentLoaded",polishFlow);document.getElementById("lang").addEventListener("change",()=>queueMicrotask(polishFlow));
 
 function centerHakFlow(){const e=document.getElementById("detailSteps");if(!e)return;const s=document.createElement("style");s.textContent="@media(max-width:800px){#detail #detailSteps.hak-flow{box-sizing:border-box!important;width:85%!important;max-width:480px!important;margin-left:auto!important;margin-right:auto!important;inset:auto!important;transform:none!important;justify-self:center!important;align-self:center!important;grid-template-columns:minmax(0,1fr)!important;justify-content:center!important;justify-items:stretch!important}#detail #detailSteps.hak-flow .tile{width:100%!important;box-sizing:border-box!important;margin:0!important;transform:none!important}#detail #detailSteps.hak-flow .tile:not(:last-child)::after{left:50%!important;right:auto!important;inset-inline-start:auto!important;inset-inline-end:auto!important;transform:translateX(-50%)!important}}";document.head.append(s);e.style.setProperty("margin-inline","auto","important");}document.addEventListener("DOMContentLoaded",centerHakFlow);
+
+function minimalScope(){
+const scope=document.getElementById("hakScope");if(!scope)return;
+const grids=scope.querySelectorAll(".grid");if(grids.length<2)return;
+grids[0].classList.add("minimal-offers");grids[1].classList.add("minimal-benefits");
+const icons=["<rect x='3' y='4' width='18' height='16' rx='3'/><path d='M7 9h10M7 14h6'/>","<path d='m4 16 12-12 4 4L8 20H4z'/>","<path d='M3 3v18h18M7 15l5-5 4 3 5-7'/>"];
+grids.forEach((g,j)=>g.querySelectorAll(".tile").forEach((t,n)=>{if(t.querySelector(".minimal-icon"))return;const icon=document.createElement("span");icon.className="minimal-icon";icon.setAttribute("aria-hidden","true");icon.innerHTML='<svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+(j?"<circle cx='12' cy='12' r='9'/><path d='m8 12 3 3 5-6'/>":icons[n%3])+'</svg>';t.prepend(icon);}));
+if(!document.getElementById("minimal-scope-style")){const s=document.createElement("style");s.id="minimal-scope-style";s.textContent=`
+#hakScope .scope-heading{text-align:center;margin:36px 0 18px}
+#hakScope .scope-heading h2{font-size:clamp(25px,4vw,40px);margin:8px 0}
+#hakScope .minimal-offers{display:flex!important;flex-direction:column;gap:0!important;padding:4px 18px!important;border:1px solid #b9e4e84d;border-radius:20px;background:linear-gradient(145deg,#167d8d20,#071b2b22);backdrop-filter:blur(5px);width:100%;max-width:760px;margin:0 auto!important}
+#hakScope .minimal-offers .tile,#hakScope .minimal-benefits .tile{display:flex!important;align-items:center!important;gap:14px;min-height:0!important;padding:16px 0!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;transform:none!important;text-align:start}
+#hakScope .minimal-offers .tile:not(:last-child){border-bottom:1px solid #b9e4e833!important}
+#hakScope .minimal-offers .eyebrow,#hakScope .minimal-benefits .eyebrow{display:none}
+#hakScope .minimal-offers h3,#hakScope .minimal-benefits h3{margin:0!important;font-size:clamp(15px,2vw,19px);line-height:1.5}
+#hakScope .minimal-icon{display:flex;flex:none;color:#9fe4e9}
+#hakScope .minimal-benefits{display:flex!important;flex-direction:column;gap:0!important;max-width:760px;margin:0 auto!important;padding:0 12px}
+#hakScope .minimal-benefits .tile{padding:9px 0!important}
+#serviceEditorial{padding:24px 0!important;border:0}
+#serviceEditorial .scope-heading{text-align:center;margin:12px 0 18px}
+#serviceEditorial .scope-heading h2{font-size:clamp(25px,4vw,40px)}
+#serviceEditorial details{border-radius:16px;padding:14px!important}
+#serviceEditorial + .scope-heading{text-align:center}
+`;document.head.append(s)}}
+document.addEventListener("DOMContentLoaded",minimalScope);document.getElementById("lang").addEventListener("change",()=>queueMicrotask(minimalScope));
