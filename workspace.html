@@ -16,6 +16,7 @@ const localButton=document.createElement('button'),localOut=document.createEleme
 const googlePanel=document.createElement('article'),googleTitle=document.createElement('h4');googleTitle.textContent='Google Search Console & GA4';googlePanel.append(googleTitle);panel.append(googlePanel);
 const googleInput=(label,placeholder)=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=label;i.placeholder=placeholder;l.append(i);googlePanel.append(l);return i};
 const googleClient=googleInput('Google OAuth Client ID','….apps.googleusercontent.com'),gaProperty=googleInput('GA4 Property ID','123456789'),gscSite=document.createElement('select'),googleStatus=document.createElement('div');googlePanel.append(gscSite);
+googleClient.value='101914754620-fqni7unkebh23eise7qehc0sas8oslmq.apps.googleusercontent.com';googleClient.readOnly=true;
 const googleNote=document.createElement('p');googleNote.textContent=L('Nur lesender Zugriff. Google-Anmeldung separat; keine Tokens gespeichert.','Read-only access. Separate Google consent; tokens are not stored.','صلاحية قراءة فقط؛ تسجيل دخول Google منفصل ولا يتم تخزين الرموز.');googlePanel.append(googleNote);
 let googleToken='',googleExpiry=0,googleEvidence=null;
 const googleButton=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;googlePanel.append(b);return b};
